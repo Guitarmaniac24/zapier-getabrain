@@ -1,12 +1,12 @@
 'use strict';
 
-const { BASE_URL, QUERY_TYPES, SPEEDS, buildQueryBody } = require('../lib/content');
+const { BASE_URL, QUERY_TYPES, SPEEDS, buildQueryBody, tidyInput } = require('../lib/content');
 
 const perform = async (z, bundle) => {
   const response = await z.request({
     method: 'POST',
     url: `${BASE_URL}/queries`,
-    body: buildQueryBody(bundle.inputData),
+    body: buildQueryBody(tidyInput(bundle.inputData)),
   });
   return response.data;
 };

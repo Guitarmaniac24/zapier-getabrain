@@ -26,3 +26,10 @@ describe('content building', () => {
     expect(c.question).toBe('Override');
   });
 });
+
+describe('tidyInput (cleanInputData is off)', () => {
+  const { tidyInput } = require('../lib/content');
+  it('trims, drops empty strings and reads boolean strings', () => {
+    expect(tidyInput({ a: '  x ', b: '', c: 'false', d: 'true', e: [' 1 ', ''], f: 3 })).toEqual({ a: 'x', c: false, d: true, e: ['1'], f: 3 });
+  });
+});

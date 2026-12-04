@@ -1,12 +1,12 @@
 'use strict';
 
-const { BASE_URL, simplifyAnswer } = require('../lib/content');
+const { BASE_URL, simplifyAnswer, tidyInput } = require('../lib/content');
 
 const TERMINAL = ['completed', 'cancelled', 'failed', 'expired', 'rejected', 'moderation_hold'];
 
 // Gets a question with its answers so far. Zapier searches return a list: one result per question.
 const perform = async (z, bundle) => {
-  const id = encodeURIComponent(String(bundle.inputData.query_id).trim());
+  const id = encodeURIComponent(String(tidyInput(bundle.inputData).query_id || ''));
   const q = (await z.request({ url: `${BASE_URL}/queries/${id}` })).data;
   const answers = [];
   let offset = 0;

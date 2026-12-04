@@ -17,4 +17,5 @@ module.exports = {
   creates: { [askQuestion.key]: askQuestion },
   searches: { [findAnswers.key]: findAnswers },
   searchOrCreates: {},
+  flags: { cleanInputData: false },
 };

@@ -1,15 +1,16 @@
 'use strict';
 
-const { BASE_URL, QUERY_TYPES } = require('../lib/content');
+const { BASE_URL, QUERY_TYPES, tidyInput } = require('../lib/content');
 
 // Polls the newest completed questions. GET /queries sorts by created_at (newest first), not completed_at;
 // Zapier dedupes by id, so a question that completes later still triggers once when it appears here.
 const perform = async (z, bundle) => {
+  const input = tidyInput(bundle.inputData);
   const params = { status: 'completed', limit: 50 };
-  if (bundle.inputData.type) params.type = bundle.inputData.type;
+  if (input.type) params.type = input.type;
   const response = await z.request({ url: `${BASE_URL}/queries`, params });
   const queries = response.data.data || [];
-  if (!bundle.inputData.include_answers) return queries;
+  if (input.include_answers === false) return queries;
   const out = [];
   for (const q of queries.slice(0, 10)) {
     const r = await z.request({
